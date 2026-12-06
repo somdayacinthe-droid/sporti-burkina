@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SPORTI BURKINA</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f7f4;color:#222}
+header{background:#087b3b;color:white;text-align:center;padding:25px}
+header h1{margin:0;font-size:30px}
+header span{color:#ffd42a}
+header p{margin-bottom:0}
+main{max-width:650px;margin:auto;padding:18px}
+section{background:white;padding:20px;margin:15px 0;border-radius:14px}
+.hero{text-align:center;padding:35px 20px}
+h2{color:#087b3b}
+button{background:#087b3b;color:white;border:0;border-radius:8px;padding:13px 18px;font-size:16px;margin:5px}
+input,select{width:100%;padding:13px;margin:8px 0;border:1px solid #ccc;border-radius:8px;font-size:16px}
+.sport{padding:14px;background:#f0f7f1;border-radius:9px;margin:9px 0}
+footer{text-align:center;padding:25px;color:#666}
+</style>
+</head>
+<body>
+<header>
+<h1>SPORTI <span>BURKINA</span></h1>
+<p>🇧🇫 Le sport nous rassemble</p>
+</header>
+<main>
+<section class="hero">
+<h2>Bienvenue !</h2>
+<p>Rencontre des personnes qui partagent ta passion du sport.</p>
+<button onclick="document.getElementById('profil').scrollIntoView()">Créer mon profil</button>
+</section>
+<section id="profil">
+<h2>Créer mon profil</h2>
+<input id="nom" placeholder="Ton prénom">
+<input id="age" type="number" placeholder="Ton âge">
+<input id="ville" placeholder="Ta ville au Burkina Faso">
+<select id="genre">
+<option value="">Je suis...</option>
+<option>Homme</option>
+<option>Femme</option>
+</select>
+<select id="sport">
+<option value="">Sport préféré</option>
+<option>Course à pied</option>
+<option>Football</option>
+<option>Fitness</option>
+<option>Marche</option>
+<option>Basketball</option>
+</select>
+<button onclick="creerProfil()">Valider mon profil</button>
+<p id="message"></p>
+</section>
+<section>
+<h2>Découvre les sports</h2>
+<div class="sport">🏃 Course à pied</div>
+<div class="sport">⚽ Football</div>
+<div class="sport">💪 Fitness</div>
+<div class="sport">🚶 Marche</div>
+<div class="sport">🏀 Basketball</div>
+</section>
+</main>
+<footer>SPORTI BURKINA © 2026<br>Le sport nous rassemble.</footer>
+<script>
+function creerProfil(){
+let nom=document.getElementById('nom').value.trim();
+let age=Number(document.getElementById('age').value);
+let ville=document.getElementById('ville').value.trim();
+let genre=document.getElementById('genre').value;
+let sport=document.getElementById('sport').value;
+let message=document.getElementById('message');
+if(!nom||!age||!ville||!genre||!sport){
+message.textContent="Merci de remplir tous les champs.";
+return;
+}
+if(age<18){
+message.textContent="Inscription réservée aux adultes de 18 ans et plus.";
+return;
+}
+message.textContent="Bienvenue "+nom+" ! Ton profil de démonstration est prêt.";
+}
+</script>
+</body>
+</html>
